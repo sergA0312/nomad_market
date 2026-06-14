@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Hanken+Grotesk:wght@400;600;700&display=swap');
+
+@theme {
+  --font-serif: "Libre Caslon Text", serif;
+  --font-sans: "Hanken Grotesk", sans-serif;
+
+  /* ВАШИ СТАРЫЕ ЦВЕТА */
+  --color-primary: #690008;
+  --color-primary-container: #8b1a1a;
+  --color-on-primary-container: #ff9a91;
+  --color-secondary: #775a19;
+  --color-secondary-container: #fed488;
+  --color-on-secondary-container: #785a1a;
+  --color-tertiary: #003833;
+  --color-tertiary-container: #00514a;
+  --color-on-tertiary-container: #18ccbc;
+
+  --color-background: #fbf9f8;
+  --color-surface: #ffffff;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container: #f0eded;
+  --color-surface-container-high: #eae8e7;
+  --color-surface-container-highest: #e4e2e1;
+
+  --color-on-surface: #1b1c1c;
+  --color-on-surface-variant: #58413f;
+
+  --color-outline: #8c716e;
+  --color-outline-variant: #e0bfbc;
+
+  /* === НОВЫЕ ПЕРЕМЕННЫЕ ИЗ STITCH (ЧТОБЫ ВЕРСТКА НЕ ЛОМАЛАСЬ) === */
+  --color-brand-bg: #fbf9f8;
+  --color-brand-surface: #ffffff;
+  --color-brand-lowest: #ffffff;
+  --color-brand-low: #f9fafb;
+  --color-brand-high: #e5e7eb;
+  --color-on-brand: #111827;
+  --color-on-brand-variant: #6b7280;
+  --color-outline-nomad: #d1d5db;
+  --color-outline-variant-nomad: #e5e7eb;
+
+  /* Размеры контейнеров и отступы из Stitch */
+  --width-container-max: 80rem; /* 1280px - чтобы картинки не были на весь экран */
+  --spacing-margin-mobile: 1rem;
+  --spacing-margin-desktop: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans;
+  }
+}
+
+.oimo-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0c16.568 0 30 13.432 30 30S46.568 60 30 60 0 46.568 0 30 13.432 0 30 0zm0 10c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20zm0 5c8.284 0 15 6.716 15 15s-6.716 15-15 15-15-6.716-15-15 6.716-15 15-15z' fill='%23690008' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
