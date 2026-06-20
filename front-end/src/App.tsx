@@ -30,7 +30,7 @@ export default function App() {
   const { data: catalogProducts = [], isLoading } = useQuery({
     queryKey: ["catalog"],
     queryFn: async () => {
-      const res = await fetch("/api/products/");
+      const res = await fetch("https://nomad-market-3ujw.onrender.com/api/products/");
       if (!res.ok) throw new Error("Ошибка при загрузке товаров");
       return res.json();
     }
@@ -166,7 +166,7 @@ const handleSubmitOrder = async () => {
       };
 
       // Делаем реальный POST запрос к Django
-      const res = await fetch('/api/checkout/', {
+      const res = await fetch('https://nomad-market-3ujw.onrender.com/api/checkout/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
